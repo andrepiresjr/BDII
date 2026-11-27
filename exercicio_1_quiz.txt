@@ -1,0 +1,26 @@
+CREATE DATABASE IF NOT EXISTS quiz CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+USE quiz;
+
+CREATE TABLE categorias (
+    id_categoria INT AUTO_INCREMENT PRIMARY KEY,
+    descricao VARCHAR(60) NOT NULL
+);
+
+CREATE TABLE perguntas (
+    id_pergunta INT AUTO_INCREMENT PRIMARY KEY,
+    pergunta VARCHAR(255) NOT NULL,
+    alternativa_a VARCHAR(150) NOT NULL,
+    alternativa_b VARCHAR(150) NOT NULL,
+    alternativa_c VARCHAR(150) NOT NULL,
+    resposta_correta CHAR(1) NOT NULL,
+    id_categoria INT NOT NULL,
+    FOREIGN KEY (id_categoria) REFERENCES categorias(id_categoria)
+);
+
+-- Dados de exemplo para teste
+INSERT INTO categorias (descricao) VALUES ('Informática'), ('História'), ('Geografia');
+
+INSERT INTO perguntas (pergunta, alternativa_a, alternativa_b, alternativa_c, resposta_correta, id_categoria) VALUES
+('Qual linguagem é executada no servidor neste projeto?', 'HTML', 'PHP', 'CSS', 'B', 1),
+('Em que ano ocorreu a Proclamação da República no Brasil?', '1822', '1889', '1500', 'B', 2),
+('Qual é a capital do Brasil?', 'São Paulo', 'Rio de Janeiro', 'Brasília', 'C', 3);
